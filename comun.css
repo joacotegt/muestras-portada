@@ -1,0 +1,57 @@
+/* Compartido por las tres direcciones: tipografías, teléfono que se abre y base accesible */
+@font-face{font-family:"Hedvig Serif";src:url(fuentes/hedvig-letters-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hedvig Sans";src:url(fuentes/hedvig-letters-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caprasimo;src:url(fuentes/caprasimo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Schibsted;src:url(fuentes/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fuentes/bodoni-moda-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fuentes/bodoni-moda-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument";src:url(fuentes/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Pinyon;src:url(fuentes/pinyon-script-400-normal.woff2) format("woff2");font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+fieldset{border:0;min-inline-size:0}
+ul,ol{list-style:none}
+img,video{display:block;max-inline-size:100%}
+body{line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;text-wrap:balance;overflow-wrap:break-word}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--foco,#1b2a4a);outline-offset:4px}
+.salto{position:fixed;inset:.5rem auto auto .5rem;z-index:99;padding:.7rem 1rem;background:#fff;color:#111;translate:0 -200%}
+.salto:focus{translate:0 0}
+.oculto{position:absolute;clip-path:inset(50%);overflow:hidden;inline-size:1px;block-size:1px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Teléfono */
+.tel{--f2:0;--f3:0;--f4:0;position:relative;inline-size:var(--w,300px);max-inline-size:100%;flex:none;padding:calc(var(--w,300px)*.028);border-radius:calc(var(--w,300px)*.15);background:var(--marco,#1c1d22);box-shadow:0 1px 0 1px #ffffff30 inset,var(--sombra,0 40px 60px -30px #0007)}
+.pant{position:relative;container-type:inline-size;aspect-ratio:9/19.5;overflow:clip;border-radius:calc(var(--w,300px)*.125);background:#eceae4;perspective:1300px}
+.pant img,.pant video{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
+.escena{position:absolute;inset:0;scale:1.12;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.abierta .escena{scale:1}
+.f2{opacity:var(--f2)}.f3{opacity:var(--f3)}.f4{opacity:var(--f4)}
+.saludo{position:absolute;inset:13% 6% auto;text-align:center;color:color-mix(in oklab,#fff6e4 calc(var(--f4)*100%),#38342c);font-family:"Hedvig Serif",serif;font-size:4.6cqi;line-height:1.4;opacity:0;transition:opacity .9s .9s}
+.abierta .saludo{opacity:1}
+.nombres{display:block;font-family:Pinyon,cursive;font-size:calc(14cqi*var(--ajuste,1));line-height:1.15;white-space:nowrap}
+.hoja{position:absolute;inset-block:0;inline-size:50%;overflow:clip;transition:transform 1.7s cubic-bezier(.55,.05,.25,1),visibility 0s 1.7s;backface-visibility:hidden}
+.hoja>div{position:absolute;inset-block:0;inline-size:200%}
+.hoja .nombres{position:absolute;inset:21.6% 0 auto;text-align:center;color:#4a4136;margin:0}
+.izq{inset-inline-start:0;transform-origin:left}
+.der{inset-inline-end:0;transform-origin:right}
+.der>div{inset-inline-end:0}
+.abierta .izq{transform:rotateY(-104deg);visibility:hidden}
+.abierta .der{transform:rotateY(104deg);visibility:hidden}
+.por .dentro{opacity:0;transition:opacity 1.6s}
+.por.pintada .dentro{opacity:1}
+.por video{transition:opacity .2s;opacity:0}.por.abierta video{opacity:1}
+.abre{position:absolute;inset:0;z-index:3;border:0;background:none;border-radius:inherit;outline-offset:-8px}
+.abre span{position:absolute;inset:auto auto 7.5% 50%;translate:-50%;padding:.6em 1.15em;border-radius:99px;background:#fffdf8f2;color:#2c2a26;font-size:max(.8rem,4.6cqi);white-space:nowrap;box-shadow:0 4px 14px #0003}
+.abierta .abre{inset:auto 0 0;block-size:17%}
+@media (prefers-reduced-motion:reduce){.escena,.hoja,.saludo,.por .dentro{transition-duration:.01s;transition-delay:0s}}
+.dia{appearance:none;inline-size:100%;block-size:2.75rem;background:none;margin:0;cursor:grab;touch-action:pan-y}
+@font-face{font-family:Italiana;src:url(fuentes/italiana-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;src:url(fuentes/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fuentes/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Ibarra;src:url(fuentes/ibarra-real-nova-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Ibarra;src:url(fuentes/ibarra-real-nova-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
